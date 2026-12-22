@@ -21,7 +21,7 @@ concurrency:
 jobs:
   discover:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       releases: ${{ steps.find.outputs.releases }}
     steps:
@@ -35,7 +35,7 @@ jobs:
     name: build (Unraid ${{ matrix.unraid.version }})
     needs: discover
     if: needs.discover.outputs.releases != '[]'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:
@@ -71,7 +71,7 @@ jobs:
   publish:
     needs: [discover, build]
     if: ${{ !cancelled() && needs.discover.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
