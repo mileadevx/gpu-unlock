@@ -17,7 +17,7 @@ concurrency:
 # fetch_artifacts.py into .inputs and shared by every job through the cache.
 jobs:
   inputs:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v5
       - id: cache
@@ -32,7 +32,7 @@ jobs:
 
   module:
     name: module (${{ matrix.image }})
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     container: ${{ matrix.image }}
     strategy:
       fail-fast: false
@@ -64,7 +64,7 @@ jobs:
   package:
     name: package (${{ matrix.image }})
     needs: inputs
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     container: ${{ matrix.image }}
     strategy:
       fail-fast: false
